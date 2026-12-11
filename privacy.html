@@ -13,7 +13,7 @@
 <h1>Privacy policy</h1>
 <p class="muted">Effective 11 December 2026</p>
 
-<p>This policy explains what the Bloom Android app ("Bloom") does with your information. In short: your records stay on your phone, Bloom has no servers of its own, and the developer cannot see your data.</p>
+<p>This policy explains what the Bloom Android app ("Bloom") does with your information. In short: your records stay on your phone unless you turn on backup or partner sharing, and the developer has no access to them in normal use.</p>
 
 <h2>What Bloom stores</h2>
 <p>Bloom keeps the information you enter, on your phone only. This can include your due date and profile, medicines and reminder times, water and walking goals and logs, weight, symptoms, kick counts, appointments and visit notes, files or photos you attach, emergency contacts, checklists, and reports you create.</p>
@@ -21,10 +21,10 @@
 
 <h2>What Bloom does not do</h2>
 <ul>
-<li>No account or sign-up with the developer.</li>
+<li>No account or sign-up is needed to use Bloom. Only partner sharing, if you turn it on, signs in with your Google account (see below).</li>
 <li>No advertising, analytics, tracking or crash-reporting services.</li>
 <li>No selling, renting or sharing of your data with anyone.</li>
-<li>No servers run by the developer. Your data is never sent to the developer.</li>
+<li>No servers of the developer's own. Apart from partner sharing, which uses Google's Firebase service, your data is never sent anywhere you did not choose.</li>
 </ul>
 
 <h2>Google Drive backup (optional)</h2>
@@ -49,12 +49,26 @@
 <li><strong>Turning it off:</strong> remove Bloom's access in Health Connect's settings at any time. Steps Bloom already saved stay on your phone until you uninstall the app.</li>
 </ul>
 <p>If you don't use Health Connect, Bloom can instead count steps with your phone's own step counter, which needs Android's physical activity permission. Those counts are also kept only on your phone.</p>
+<h2>Partner sharing (optional)</h2>
+<p>You can let one partner see parts of your records on their own phone. This is off until you turn it on in More, Partner sharing, and agree to it. It uses Google's Firebase service (Firebase Authentication and Cloud Firestore), in a Firebase project set up by the developer for Bloom.</p>
+<ul>
+<li><strong>Sign-in:</strong> you and your partner each sign in with a Google account through Firebase Authentication. Firebase keeps the account's email address and a user id so it can tell who may read the shared copy.</li>
+<li><strong>What is copied:</strong> your name, pregnancy week and due date, plus only the parts you tick: upcoming visits (type, doctor or centre, place and time, but not your visit notes or answers), today's medicines and whether doses were taken, today's water, weight, latest lab and vital results, and your last kick count. Visits your partner adds are sent to your phone and saved there.</li>
+<li><strong>Who can read it:</strong> Firestore security rules allow only you and the one partner who joined with your code to read the shared copy. Invite codes expire after 48 hours. The data is protected in transit and stored encrypted by Google, but it is not end-to-end encrypted, so Google's systems hold it in a readable form, and as the owner of the Firebase project the developer could technically access it. The developer does not look at it, use it for anything else, or share it.</li>
+<li><strong>Turning it off:</strong> you can change what is shared, remove your partner, or stop sharing at any time. Stopping deletes the shared copy from Firestore. Your partner can also leave from their phone.</li>
+</ul>
+<p>Firebase is covered by <a href="https://firebase.google.com/support/privacy">Firebase's privacy information</a> and <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+
+<h2>Doctor report and home screen widget</h2>
+<p>The PDF report is made on your phone. Bloom shares it only with the app you pick from Android's share menu, such as email or a messaging app, and deletes older reports from its own cache when you make a new one. The water widget shows today's water total on your home screen, where anyone who sees your phone can read it; you can remove the widget at any time.</p>
+
 <h2>Notifications, calls and files</h2>
 <p>Reminders are scheduled on your phone; no reminder data leaves the device. Tapping an emergency contact opens your phone's dialler with the number filled in. When you open an attachment or save a file, Bloom hands it only to the app or location you pick.</p>
 
 <h2>Keeping or deleting your data</h2>
 <ul>
 <li>Delete any record in the app at any time.</li>
+<li>Stop partner sharing in More, Partner sharing, to delete the shared copy from Firestore.</li>
 <li>Uninstalling Bloom deletes all data stored on your phone.</li>
 <li>To remove Drive backups, disconnect Drive in Bloom, then in Google Drive on the web open <em>Settings &gt; Manage apps</em>, find Bloom and choose <em>Delete hidden app data</em>. You can also remove Bloom's access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
 </ul>
