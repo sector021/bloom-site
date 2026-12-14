@@ -22,7 +22,7 @@
 <h2>What Bloom does not do</h2>
 <ul>
 <li>No account or sign-up is needed to use Bloom. Only partner sharing, if you turn it on, signs in with your Google account (see below).</li>
-<li>No advertising, analytics, tracking or crash-reporting services.</li>
+<li>No advertising, analytics or tracking. Crash reports are sent only if you turn them on (see below).</li>
 <li>No selling, renting or sharing of your data with anyone.</li>
 <li>No servers of the developer's own. Apart from partner sharing, which uses Google's Firebase service, your data is never sent anywhere you did not choose.</li>
 </ul>
@@ -55,11 +55,15 @@
 <ul>
 <li><strong>Sign-in:</strong> you and your partner each sign in with a Google account through Firebase Authentication. Firebase keeps the account's email address and a user id so it can tell who may read the shared copy.</li>
 <li><strong>What is copied:</strong> your name, pregnancy week and due date, plus only the parts you tick: upcoming visits (type, doctor or centre, place and time, but not your visit notes or answers), today's medicines and whether doses were taken, today's water, today's step count, weight, latest lab and vital results, and your last kick count. Visits your partner adds are sent to your phone and saved there.</li>
+<li><strong>Labour has started:</strong> if you press "Tell your partner" on the contraction timer, the time you pressed it is added to the shared copy for 24 hours so your partner's app can alert them. You can take it back. The message itself is sent by WhatsApp or SMS from your phone, to the person you choose.</li>
 <li><strong>Scheduled updates:</strong> if you turn them on, at the times you choose Bloom adds a short summary to the shared copy with only the items you tick: water, medicines taken, kicks counted today, steps, mood, symptoms, latest weight and blood pressure, your pregnancy week, contractions you are timing, and your next visit. Each new summary replaces the last one, and turning updates off removes it.</li>
 <li><strong>Who can read it:</strong> Firestore security rules allow only you and the one partner who joined with your code to read the shared copy. Invite codes expire after 48 hours. The data is protected in transit and stored encrypted by Google, but it is not end-to-end encrypted, so Google's systems hold it in a readable form, and as the owner of the Firebase project the developer could technically access it. The developer does not look at it, use it for anything else, or share it.</li>
 <li><strong>Turning it off:</strong> you can change what is shared, remove your partner, or stop sharing at any time. Stopping deletes the shared copy from Firestore. Your partner can also leave from their phone.</li>
 </ul>
 <p>Firebase is covered by <a href="https://firebase.google.com/support/privacy">Firebase's privacy information</a> and <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+
+<h2>Crash reports (optional)</h2>
+<p>Crash reports are off until you turn them on in Settings, Crash reports. When on, if Bloom crashes it sends a report through Google's Firebase Crashlytics to the developer's Firebase project. A report contains the error and where in the app it happened, the phone model, Android version, Bloom version and an installation id. Bloom adds none of your records, names or notes to it. Turning it off stops sending and deletes reports not yet sent. Crashlytics keeps reports for 90 days. See <a href="https://firebase.google.com/support/privacy">Firebase's privacy information</a>.</p>
 
 <h2>Doctor report and home screen widget</h2>
 <p>The PDF report is made on your phone. Bloom shares it only with the app you pick from Android's share menu, such as email or a messaging app, and deletes older reports from its own cache when you make a new one. The water widget shows today's water total on your home screen, where anyone who sees your phone can read it; you can remove the widget at any time.</p>
@@ -71,7 +75,8 @@
 <ul>
 <li>Delete any record in the app at any time.</li>
 <li>Stop partner sharing in More, Partner sharing, to delete the shared copy from Firestore.</li>
-<li>Uninstalling Bloom deletes all data stored on your phone.</li>
+<li>Settings, Delete all my data removes everything Bloom keeps on your phone, deletes the shared copy if partner sharing is on, and, if you tick the box, deletes your Bloom backups from Google Drive.</li>
+<li>Uninstalling Bloom also deletes all data stored on your phone.</li>
 <li>To remove Drive backups, disconnect Drive in Bloom, then in Google Drive on the web open <em>Settings &gt; Manage apps</em>, find Bloom and choose <em>Delete hidden app data</em>. You can also remove Bloom's access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
 </ul>
 
