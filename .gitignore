@@ -1,0 +1,12 @@
+# Everything committed here is public on the website. Keep secrets, backups and dumps out.
+.env
+.env.*
+*.pem
+*.p12
+*.key
+*.zip
+*.bak
+*.sql
+backup.*
+*.map
+.DS_Store
